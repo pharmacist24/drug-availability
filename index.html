@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام توفر الأدوية - Drug Availability System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>نظام توفر الأدوية</h1>
+                        <p>Drug Availability System</p>
+                    </div>
+                </div>
+                <button class="btn btn-refresh" onclick="loadDrugs()">
+                    <i class="fas fa-sync-alt"></i>
+                    <span class="btn-text">تحديث - Refresh</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card stat-available">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="availableCount">0</span>
+                        <span class="stat-label">متوفر - Available</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-not-available">
+                    <div class="stat-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="notAvailableCount">0</span>
+                        <span class="stat-label">غير متوفر - Not Available</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-emergency">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="emergencyCount">0</span>
+                        <span class="stat-label">طوارئ - Emergency</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-consultative">
+                    <div class="stat-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="consultativeCount">0</span>
+                        <span class="stat-label">استشارية - Consultative</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-section">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="ابحث عن دواء... / Search drug..."
+                        oninput="filterDrugs()"
+                    >
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading">
+                <div class="spinner"></div>
+                <p>جاري التحميل... Loading...</p>
+            </div>
+
+            <!-- Drugs Grid -->
+            <div class="drugs-grid" id="drugsGrid">
+                <!-- Drugs will be loaded here -->
+            </div>
+
+            <div id="noResults" class="no-results" style="display: none;">
+                <i class="fas fa-search"></i>
+                <p>لا توجد نتائج - No results found</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>نظام توفر الأدوية - Drug Availability System © 2024</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
