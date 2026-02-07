@@ -15,11 +15,12 @@
             <div class="header-content">
                 <div class="logo-section">
                     <div class="logo-icon">
-                        <i class="fas fa-pills"></i>
+                        <i class="fas fa-hospital"></i>
                     </div>
                     <div class="logo-text">
-                        <h1>نظام توفر الأدوية</h1>
-                        <p>Drug Availability System</p>
+                        <h1 class="hospital-name">Baghdad Teaching Hospital</h1>
+                        <h2 class="department-name">Pharmacy Department</h2>
+                        <p class="system-name">نظام توفر الأدوية - Drug Availability System</p>
                     </div>
                 </div>
                 <button class="btn btn-refresh" onclick="loadDrugs()">
@@ -93,9 +94,16 @@
                 <p>جاري التحميل... Loading...</p>
             </div>
 
-            <!-- Drugs Grid -->
-            <div class="drugs-grid" id="drugsGrid">
-                <!-- Drugs will be loaded here -->
+            <!-- Drugs List -->
+            <div class="drugs-list-container">
+                <div class="drugs-list-header">
+                    <div class="list-header-col list-id">#</div>
+                    <div class="list-header-col list-name">Drug Name - اسم الدواء</div>
+                    <div class="list-header-col list-status">Status - الحالة</div>
+                </div>
+                <div class="drugs-list" id="drugsList">
+                    <!-- Drugs will be loaded here -->
+                </div>
             </div>
 
             <div id="noResults" class="no-results" style="display: none;">
@@ -114,7 +122,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>نظام توفر الأدوية - Drug Availability System © 2024</p>
+            <p>Baghdad Teaching Hospital - Pharmacy Department © 2026</p>
         </div>
     </footer>
 
